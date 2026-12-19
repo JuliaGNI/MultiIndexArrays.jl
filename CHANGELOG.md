@@ -12,6 +12,15 @@ loses the reasoning that makes it worth keeping.
 
 ## [Unreleased] — targeting 0.1.4
 
+### New Features
+
+- **`multiindex` and `linearindex` are declared `public`.** Both are documented index
+  conversions: `multiindex(i, sizes)` gives the Cartesian index of the linear index `i`, and
+  `linearindex(I, sizes)` is its inverse. They are not exported, so call them qualified, as
+  `MultiIndexArrays.multiindex` and `MultiIndexArrays.linearindex`. The declaration makes them
+  part of the supported API: `Base.ispublic` reports them, and a downstream package that calls
+  them no longer reaches into a non-public name.
+
 ### Changed
 
 - **The Aqua `unbound_args` check is off (K3).** The test suite no longer runs it

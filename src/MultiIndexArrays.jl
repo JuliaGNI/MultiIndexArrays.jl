@@ -15,4 +15,6 @@ include("grid_tensor.jl")
 export GridTensor
 export stencil_indices
 
+public multiindex, linearindex
+
 end
