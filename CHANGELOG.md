@@ -10,6 +10,14 @@ The first release, `v0.1.0`, is not written up: its record is `git log` and the 
 is named as a gap rather than reconstructed, because a changelog assembled after the fact
 loses the reasoning that makes it worth keeping.
 
+## [Unreleased]
+
+### Internal
+
+- **ExplicitImports quality suite.** Added `test/quality/explicit_imports.jl` running
+  `test_explicit_imports(MultiIndexArrays)` in the `core` test group, with `Base.Callable` and
+  `Base.materialize` in the non-public qualified-access ignore list.
+
 ## [0.1.4] — 2026-12-19
 
 ### New Features
