@@ -1,5 +1,6 @@
 [deps]
 Aqua = "4c88cf16-eb10-579e-8560-4a9242c79595"
+ExplicitImports = "7d51a73a-1435-4ff3-83d9-f097790105c7"
 MultiIndexArrays = "2f7e0951-2673-41f4-a6a8-e6772a4b2a08"
 Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
 SafeTestsets = "1bc83da4-3b8d-516f-aca4-4fe02f6d838f"
@@ -10,4 +11,5 @@ MultiIndexArrays = {path = ".."}
 
 [compat]
 Aqua = "0.8.18"
+ExplicitImports = "1.15"
 SafeTestsets = "0.1.0"
