@@ -1,0 +1,1 @@
+- **Remove unused internal helper `_stencil_indices` (fixes known issue K2).** Callers use the exported lazy iterator `stencil_indices`.

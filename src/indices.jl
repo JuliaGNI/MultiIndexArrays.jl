@@ -26,22 +26,6 @@ linearindex(I::CartesianIndex, sizes::Tuple) = LinearIndices(sizes)[I]
 linearindex(I::CartesianIndex, ax::MultiIndexAxis) = ax.linear_indices[I]
 linearindex(I, nx, nv) = linearindex(I, (nx, nv))
 
-# Given a linear index i, convert it to a CartesianIndex (i₁, i₂) on the nx × nv grid
-# Find the indices in the stencil (width w) around i: (i₁ ± w, i₂ ± w)
-# Convert these back to linear indices and return them in a Vector of (2w+1)^2 entries
-# Boundaries are periodic
-function _stencil_indices(i::Int, w::Int, nx, nv)
-    indices = zeros(Int, (2*w+1)^2)
-    ij = Tuple(multiindex(i, nx, nv))
-    k = 1
-    for d1 in (-w):w, d2 in (-w):w
-
-        indices[k] = linearindex(CartesianIndex(mod1.(ij .+ (d1, d2), (nx, nv))), nx, nv)
-        k += 1
-    end
-    return indices
-end
-
 # The stencil is a lazy iterator: it holds the Cartesian index of the centre, the extents of the
 # grid, the offsets `(-w):w` per direction and the number of entries, and it computes one neighbour
 # per `iterate`, so a call allocates nothing.
