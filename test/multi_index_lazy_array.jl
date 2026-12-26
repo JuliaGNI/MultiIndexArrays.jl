@@ -23,6 +23,11 @@ MultiIndexLazyArray(T, f, (nx,), (nv,))
       MultiIndexLazyArray(T, f, (1:nx,), (1:nv,)) ==
       MultiIndexLazyArray(T, f, (nx,), (nv,))
 
+@test MultiIndexLazyArray(T, f, (nx,), (nv,)) !=
+      MultiIndexLazyArray(T, (i, j) -> zero(T), (nx,), (nv,))
+@test MultiIndexLazyArray(T, f, (nx,), (nv,)) !=
+      MultiIndexLazyArray(T, f, (nx - 1,), (nv,))
+
 mila = MultiIndexLazyArray(T, f, (nx,), (nv,))
 
 @test mila[1, 1] == _parent[1, 1]

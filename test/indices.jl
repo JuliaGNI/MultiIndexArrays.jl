@@ -1,5 +1,5 @@
 using MultiIndexArrays
-using MultiIndexArrays: multiindex, linearindex, _stencil_indices
+using MultiIndexArrays: multiindex, linearindex
 using Test
 
 @testset "Indices" begin
@@ -42,17 +42,17 @@ using Test
         @test_throws BoundsError linearindex(CartesianIndex(1, n₂ + 1), n₁, n₂)
     end
 
-    @testset "_stencil_indices on the periodic 5 × 3 grid" begin
+    @testset "stencil_indices on the periodic 5 × 3 grid against circshift" begin
         # the 3 × 3 stencil around the corner (1, 1), worked out by hand, second offset fastest
-        @test _stencil_indices(1, 1, n₁, n₂) == [15, 5, 10, 11, 1, 6, 12, 2, 7]
-        @test _stencil_indices(7, 0, n₁, n₂) == [7]
+        @test collect(stencil_indices(1, 1, (n₁, n₂))) == [15, 5, 10, 11, 1, 6, 12, 2, 7]
+        @test collect(stencil_indices(7, 0, (n₁, n₂))) == [7]
 
         # every node and width, against the grid of linear indices shifted periodically by
         # each offset; w = 2 wraps the second direction more than once
         local L = LinearIndices((n₁, n₂))
         for w in 0:2, (i, t) in enumerate(table)
 
-            @test _stencil_indices(i, w, n₁, n₂) ==
+            @test collect(stencil_indices(i, w, (n₁, n₂))) ==
                   [circshift(L, (-d1, -d2))[t...] for d1 in (-w):w for d2 in (-w):w]
         end
     end
@@ -82,14 +82,6 @@ using Test
         for ((nx, nv), stencils) in by_hand, (i, expected) in stencils
 
             @test collect(stencil_indices(i, 1, (nx, nv))) == expected
-        end
-    end
-
-    @testset "stencil_indices agrees with _stencil_indices entry by entry" begin
-        # every node and width on two non-square grids, in `_stencil_indices`' order: the first
-        # offset outermost and the second innermost, so a swapped loop order fails here
-        for (nx, nv) in ((4, 5), (5, 3)), w in 0:2, i in 1:(nx * nv)
-            @test collect(stencil_indices(i, w, (nx, nv))) == _stencil_indices(i, w, nx, nv)
         end
     end
 

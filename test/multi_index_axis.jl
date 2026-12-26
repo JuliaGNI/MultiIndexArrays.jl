@@ -8,6 +8,10 @@ using Test
 @test MultiIndexAxis(-5:5, 0:10, 1:100) ==
       MultiIndexAxis(CartesianIndices((-5:5, 0:10, 1:100)))
 
+@test MultiIndexAxis(1:5) != MultiIndexAxis(1:6)
+@test MultiIndexAxis(1:5) != MultiIndexAxis(0:4)
+@test MultiIndexAxis(1:5) != MultiIndexAxis(1:5, 1:1)
+
 mi = MultiIndexAxis(1:10, 1:100)
 
 @test length(mi) == 1000
