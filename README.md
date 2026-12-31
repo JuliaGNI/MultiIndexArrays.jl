@@ -83,11 +83,16 @@ collect(stencil_indices(gt, 1)) # [6, 2, 4, 5, 1, 3, 6, 2, 4]
 Exported types and functions:
 
 - `MultiIndexAxis`: bijective map between `CartesianIndex` values and linear indices, constructed
-  from `CartesianIndices`, `AbstractUnitRange` arguments, or integer sizes.
+  with `MultiIndexAxis(ci::CartesianIndices)`, `MultiIndexAxis(ranges::AbstractUnitRange...)`, or
+  `MultiIndexAxis(sizes::Integer...)`.
 - `AbstractMultiIndexArray` and `MultiIndexArray`: abstract supertype and eager wrapper pairing an
-  `AbstractArray` with one `MultiIndexAxis` per dimension.
+  `AbstractArray` with one `MultiIndexAxis` per dimension, constructed with
+  `MultiIndexArray(parent, axs::NTuple{N, MultiIndexAxis})` or `MultiIndexArray(parent, axs...)`
+  using `N` `MultiIndexAxis`, `NTuple{M, Int}`, or `NTuple{M, AbstractUnitRange}` arguments.
 - `MultiIndexLazyArray`: lazy array evaluated from a callable over `MultiIndexAxis` axes, with
-  `checkbounds` support and `Base.materialize` conversion to `MultiIndexArray`.
+  `checkbounds` support and `Base.materialize` conversion to `MultiIndexArray`, constructed with
+  `MultiIndexLazyArray(T, f, axs::NTuple{N, MultiIndexAxis})` or
+  `MultiIndexLazyArray(T, f, axs...)` using the same `axs` forms as `MultiIndexArray`.
 - `GridTensor`: rank-$N$ lazy array over one shared grid and a non-negative stencil width $w$, with
   `Array(gt)` materialisation and `parent(gt)` access to the underlying `MultiIndexLazyArray`.
 - `stencil_indices`: zero-allocation lazy iterator over the periodic $(2w + 1)^D$ stencil
@@ -100,8 +105,9 @@ Public (non-exported) index helpers:
 - `MultiIndexArrays.linearindex`: convert a `CartesianIndex` to a linear index on a grid tuple,
   `MultiIndexAxis`, or `nx × nv` grid.
 
-For full docstrings and method signatures, see the
-[library reference](https://JuliaGNI.github.io/MultiIndexArrays.jl/stable/library/).
+See the [library reference](https://JuliaGNI.github.io/MultiIndexArrays.jl/stable/library/) for
+docstrings and method signatures of `GridTensor`, `stencil_indices`, `multiindex`, and
+`linearindex`.
 
 ## Contributing
 
